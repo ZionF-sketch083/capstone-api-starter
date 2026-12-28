@@ -25,8 +25,8 @@ import java.util.List;
 @CrossOrigin
 public class CategoriesController
 {
-    private CategoryService categoryService;
-    private ProductService productService;
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
 
     // create an Autowired constructor to inject the categoryService and productService
@@ -97,13 +97,17 @@ public class CategoriesController
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    @PutMapping("/{categoryId}")
+    @PutMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category) {
         // update the category by id and return the updated category (200 OK)
+        Category updated = categoryService.update(id, category);
 
+        if (updated == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "This id " + category.getCategoryId() + "cannot be found");
+        }
 
-        return null;
+        return updated;
     }
 
 
