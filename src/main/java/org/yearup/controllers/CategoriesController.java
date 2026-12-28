@@ -7,9 +7,13 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
+import org.yearup.models.User;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
+import org.yearup.service.UserService;
 
+import java.security.Principal;
+import java.util.Collections;
 import java.util.List;
 
 // add the annotations to make this a REST controller
@@ -62,21 +66,43 @@ public class CategoriesController
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId) {
         // get a list of product by categoryId
+        if (categoryId <= 0){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The category id must be 1 or more, not" + categoryId);
+        }
 
-        return null;
+        Product product = productService.getById(categoryId);
+
+        if (product == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category Id not found");
+        }
+
+        return Collections.singletonList(product);
     }
 
     // add annotation to call this method for a POST action
     // add annotation to ensure that only an ADMIN can call this function
+    @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         // insert the category and return it with status 201 Created
-        return null;
+
+        Category saved = categoryService.create(category);
+
+        if (saved == null){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This id " + category.getCategoryId() + " is already exists");
+        }
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
+    @PutMapping("/{categoryId}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category) {
         // update the category by id and return the updated category (200 OK)
+
+
         return null;
     }
 
