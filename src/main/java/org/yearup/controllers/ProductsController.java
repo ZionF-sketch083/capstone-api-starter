@@ -18,8 +18,7 @@ public class ProductsController
 {
     private final ProductService productService;
 
-    public ProductsController(ProductService productService)
-    {
+    public ProductsController(ProductService productService) {
         this.productService = productService;
     }
 
