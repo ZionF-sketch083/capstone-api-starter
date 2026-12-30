@@ -1,5 +1,6 @@
 package org.yearup.controllers;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -14,13 +15,14 @@ import java.security.Principal;
 // convert this class to a REST controller
 // only logged-in users should have access to these actions
 @RestController
-@PreAuthorize("permitAll()")
+@RequestMapping("/cart") // Mapping already need Pathing/Path
 @CrossOrigin
+@PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
-    private ShoppingCartService shoppingCartService;
-    private UserService userService;
+    private final ShoppingCartService shoppingCartService;
+    private final UserService userService;
 
     public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService) {
         this.shoppingCartService = shoppingCartService;
@@ -29,7 +31,6 @@ public class ShoppingCartController
 
     // each method in this controller requires a Principal object as a parameter
     @GetMapping
-    @PreAuthorize("isAuthenticated()")
     public ShoppingCart getCart(Principal principal) {
         // get the currently logged-in username
         String userName = principal.getName();
@@ -44,11 +45,8 @@ public class ShoppingCartController
     // add a POST method to add a product to the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
-    @PostMapping
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<ShoppingCart> addItem(@RequestBody ShoppingCartItem item){
 
-    }
+
 
 
     // add a PUT method to update an existing product in the cart - the url should be
