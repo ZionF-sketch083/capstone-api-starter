@@ -1,4 +1,7 @@
-# Project Title
+# Video Game Store
+
+This website is for video game store which allow you to search for games with certain filter and even allow
+you to make categories in the site depending on your account role in the site.
 
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
@@ -11,16 +14,12 @@
 
 ## Description of the Project
 
+The video game store is API application for people have a love for gaming or someone taking to gift someone a 
+video game. Each product have their own multiple ID of kinds with a description and a price. The store will get 
+products that is the closest to your search depend on the filters you made and the categories you pick.
+
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
-
-## Class Diagram
-
-<!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
-     images folder and keep the line below. If your project has no class diagram, delete this whole section,
-     heading included. -->
-
-![Class Diagram](images/class-diagram.png)
 
 ## Features
 
@@ -31,9 +30,9 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
+- Show all games with their description and price
+- Show all the categories and filters for your search
+- Give options to the user for the categories and filters
 
 ## User Stories
 
@@ -41,15 +40,15 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a user, I want to look for games in the storefront by the categories, so that I can navigate through the store easier.
+- As a user, I want to search the individual products and add certain filters to the search, so that I can find them easier.
 
 ## Setup
 
 ### Prerequisites
 
-- Java 17 (Amazon Corretto), the version used in class.
-- IntelliJ IDEA Community Edition: <https://www.jetbrains.com/idea/download/>
+- Java 17
+- IntelliJ IDEA Community Edition
 
 ### Running the application
 
@@ -74,6 +73,7 @@
 
 - Java 17
 - IntelliJ IDEA
+- Java AI Helper from Microsoft Copilot
 <!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
@@ -91,11 +91,14 @@
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+![Screenshot 2026-12-31 090225.png](../../../../../Pictures/Screenshots/Screenshot%202026-12-31%20090225.png)
 
-![One feature in action](images/feature.png)
+![Screenshot 2026-12-31 090441.png](../../../../../Pictures/Screenshots/Screenshot%202026-12-31%20090441.png)
+
+![Screenshot 2026-12-31 090334.png](../../../../../Pictures/Screenshots/Screenshot%202026-12-31%20090334.png)
 
 ## A piece of code I am proud of
+
 
 <!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
      or three sentences: what it does and why you chose to write it that way. This is what you show on
@@ -109,24 +112,29 @@
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Fix some of the code in the service for Shopping Cart and finish the rest of it.
+- Try to use Unit test for the rest of the code.
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+- Workbook 8, Exercise 11 - Test Each Layer
 
 ## Author
 
+
+
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Zion Freeman**
+- **https://github.com/ZionF-sketch083**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Thank you to Raymond for his Visual Hub and his GitHub and all his help throughout the Boot Camp
+- Thank you to Adrian Lewis for the help when I thought that I was lost in the code
+- Thank you to Maalik McCutchen for the help when I thought that I was lost in the code as well

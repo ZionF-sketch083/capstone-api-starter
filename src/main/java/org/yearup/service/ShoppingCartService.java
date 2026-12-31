@@ -22,23 +22,15 @@ public class ShoppingCartService
     }
 
     public ShoppingCart getByUserId(int userId) {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
         List<CartItem> items = shoppingCartRepository.findByUserId(userId);
-
         ShoppingCart cart = new ShoppingCart();
-
         for (CartItem item : items) {
             Product product = productService.getById(item.getProductId());
-
             ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
-
             shoppingCartItem.setProduct(product);
-
             shoppingCartItem.setQuantity(item.getQuantity());
-
             cart.getItems().put(item.getProductId(), shoppingCartItem);
         }
-
         return cart;
     }
 
