@@ -1,11 +1,10 @@
 package org.yearup.controllers;
 
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCart;
-import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
@@ -45,7 +44,17 @@ public class ShoppingCartController
     // add a POST method to add a product to the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
+    @PostMapping("/products/{id}")
+    public ResponseEntity<CartItem> addItem(@PathVariable int productId, Principal principal){
+        String userName = principal.getName();
+        // find database user by username
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
 
+        CartItem cart = shoppingCartService.addItem(userId, productId);
+
+        return ResponseEntity.ok(cart);
+    }
 
 
 
